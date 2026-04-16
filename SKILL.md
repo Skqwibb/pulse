@@ -162,10 +162,10 @@ Note: Do NOT use site: prefix for Reddit — broader queries return better resul
 
 **Twitter/X — AI Announcements**
 ```
-WebSearch: site:x.com AI tool announcement this week
 WebSearch: site:x.com Claude OR Anthropic OR OpenAI new feature
+WebSearch: "AI tool launch" OR "just released" AI developer tool this week
 ```
-Extract: tweet text from search results. Cannot expand threads but titles contain the key info.
+Extract: tweet text from search results. Cannot expand threads but titles contain the key info. Note: site:x.com works for specific brands but not for broad queries — use keyword-based search as fallback.
 
 **Dev.to — AI Developer Articles**
 ```
@@ -187,11 +187,12 @@ Extract: new models, features, API changes, pricing changes from EVERY provider.
 
 **AI Coding Agents & Tools — ALL Platforms**
 ```
-WebSearch: "Claude Code" OR "Cursor" OR "GitHub Copilot" OR "OpenClaw" new feature this week
-WebSearch: "Codex CLI" OR "Kilo Code" OR "Windsurf" OR "Amp" OR "Zed AI" update this week
-WebSearch: "Aider" OR "Continue.dev" OR "Cline" OR "Roo Code" new release this week
+WebSearch: "Cursor" OR "Claude Code" new feature update this week
+WebSearch: "GitHub Copilot" OR "OpenClaw" update this week
+WebSearch: "Windsurf" OR "Codex CLI" changelog release this week
+WebSearch: "Aider" OR "Kilo Code" OR "Cline" new release this week
 ```
-Extract: new features, version releases, and breakout tools across ALL coding agents. Not just Claude — the full competitive landscape.
+Extract: new features, version releases, and breakout tools across ALL coding agents. Split into focused queries to avoid diluted results. Not just Claude — the full competitive landscape.
 
 **Open Source Model Releases**
 ```
@@ -202,9 +203,11 @@ Extract: new open source models, fine-tunes, and breakthroughs. These often appe
 
 **AI Newsletters (The Batch, TLDR AI, Ben's Bites)**
 ```
-WebSearch: "TLDR AI" OR "Ben's Bites" OR "The Batch" newsletter this week
+WebFetch: https://tldr.tech/ai (direct fetch — more reliable than search for newsletter content)
+WebSearch: "TLDR AI" newsletter summary this week
+WebSearch: "Ben's Bites" OR "The Batch" AI newsletter this week
 ```
-Extract: top stories these curated sources are covering (cross-reference with other sources).
+Extract: top stories these curated sources are covering. Direct fetch TLDR first, fall back to search.
 
 **Indie Hackers**
 ```
@@ -216,24 +219,25 @@ Extract: indie builders shipping AI products.
 
 **YouTube & YouTube Shorts — AI Content**
 ```
-WebSearch: AI tools tutorial new release this week youtube
-WebSearch: Claude Code tips new youtube
+WebSearch: "AI coding tutorial" OR "Claude Code tutorial" new youtube.com
+WebSearch: "AI tools" tutorial review new release youtube.com
 ```
-Note: site:youtube.com often fails. Search without site prefix and look for youtube.com results.
+Note: site:youtube.com fails. Instead search with youtube.com as a keyword and look for YouTube links in results.
 Extract: video titles, channel names, and topics. These signal what the mainstream audience is learning.
 
-**TikTok — Trending AI Content**
+**TikTok — Viral AI Content**
 ```
-WebSearch: site:tiktok.com AI tools coding
-WebSearch: tiktok viral AI tool this week
+WebSearch: "went viral on TikTok" AI tool this week
+WebSearch: tiktok creator AI coding tool trending this week
 ```
-Extract: discover page topics, viral tool names. TikTok signals what's hitting mainstream awareness.
+Note: site:tiktok.com does NOT work — TikTok content is not indexed. Instead search for ARTICLES ABOUT viral TikTok AI content. This catches the signal without needing direct TikTok access.
+Extract: which AI tools are hitting mainstream awareness via TikTok.
 
 **LinkedIn — AI Thought Leaders**
 ```
-WebSearch: site:linkedin.com/pulse AI developer tools
+WebSearch: linkedin "AI developer tools" OR "AI announcement" this week
 ```
-Extract: public articles and takes from industry leaders.
+Note: site:linkedin.com/pulse returns stale results. Drop the path filter and use broader keyword search.
 
 **Lobste.rs**
 ```
