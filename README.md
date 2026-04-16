@@ -50,15 +50,34 @@ Pulse is designed to be safe for anyone to run against any codebase:
 - **No persistent data** — nothing stored between sessions. Each run is fresh.
 - **Source transparency** — every suggestion includes its source link and why it's relevant.
 
-## Data Sources (v1)
+## Data Sources (v2 — 15 sources across 3 waves)
 
+**Wave 1 — Direct Fetch (most reliable):**
 | Source | What |
 |--------|------|
-| GitHub Trending | Hot repos in your areas of interest |
-| Hacker News | Top AI/dev stories |
-| Reddit r/ClaudeAI, r/LocalLLaMA | Community discoveries |
-| Product Hunt | New AI dev tool launches |
-| Claude/Anthropic news | Model updates, features, skills |
+| GitHub Trending | Hot repos, star counts, daily gains |
+| Hacker News | Top AI/dev stories and discussions |
+| Hugging Face | Trending papers and models |
+| Product Hunt | Daily top AI/dev launches |
+| ArXiv | New AI papers with practical applications |
+
+**Wave 2 — Web Search:**
+| Source | What |
+|--------|------|
+| Reddit | r/ClaudeAI, r/LocalLLaMA, r/artificial, r/SideProject |
+| Twitter/X | AI announcements and tool launches |
+| Dev.to | Developer tutorials and articles |
+| AI company changelogs | Anthropic, OpenAI, Google DeepMind updates |
+| AI newsletters | TLDR AI, Ben's Bites, The Batch |
+| Indie Hackers | Solo builders shipping AI products |
+
+**Wave 3 — Social/Video (trending signal):**
+| Source | What |
+|--------|------|
+| YouTube/Shorts | AI tool tutorials going viral |
+| TikTok | AI tools hitting mainstream awareness |
+| LinkedIn | Industry leader takes and articles |
+| Lobste.rs | Technical community perspective |
 
 ## Requirements
 

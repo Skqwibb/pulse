@@ -1,7 +1,7 @@
 ---
 name: pulse
 description: "AI ecosystem intelligence briefing. Scans GitHub trending, Hacker News, Reddit, Product Hunt, and Claude changelogs — then cross-references against your actual projects and interests to deliver a personalized 'here is what matters for YOU tonight' briefing. Use when: 'pulse', 'what did I miss', 'what is new in AI', 'catch me up', 'daily briefing', 'what should I know', 'evening briefing'. Safe for any codebase — read-only analysis, never modifies files without explicit approval, never reads secrets."
-version: 1.0.0
+version: 2.0.0
 allowed-tools:
   - Read
   - Glob
@@ -113,44 +113,117 @@ Synthesize this into a mental model: "This person is building X with Y, they rec
 
 Now fetch what happened today. Use parallel Agent calls where possible for speed.
 
-### Source 1: GitHub Trending
+Use parallel Agent calls to scan multiple sources simultaneously for speed. Organize sources into three waves.
+
+### Wave 1: Direct Fetch (most reliable — fetch these pages directly)
+
+**GitHub Trending**
 ```
 WebFetch: https://github.com/trending
 WebFetch: https://github.com/trending?since=daily&spoken_language_code=en
 ```
-Extract: repo names, descriptions, star counts, languages. Focus on repos related to the user's interests from their config.
+Extract: repo names, descriptions, star counts, languages.
 
-### Source 2: Hacker News (front page)
+**Hacker News**
 ```
 WebFetch: https://news.ycombinator.com
 ```
-Extract: titles and links of top 30 stories. Filter for AI, developer tools, and anything matching user interests.
+Extract: top 30 story titles and links. Filter for AI, dev tools, user interests.
 
-### Source 3: Reddit
+**Hugging Face — Trending Papers & Models**
 ```
-WebSearch: "site:reddit.com/r/ClaudeAI" (today's posts)
-WebSearch: "site:reddit.com/r/LocalLLaMA" (today's posts)
+WebFetch: https://huggingface.co/papers
+WebFetch: https://huggingface.co/models?sort=trending
 ```
-Extract: top posts, key discussions, new tool announcements.
+Extract: new AI papers with practical applications, trending models and what they do.
 
-### Source 4: Product Hunt
+**Product Hunt**
 ```
-WebSearch: "site:producthunt.com AI developer tools" (recent)
+WebFetch: https://www.producthunt.com/leaderboard/daily/{today's date}
 ```
-Extract: new AI dev tool launches.
+Extract: top launches, especially AI/dev tools.
 
-### Source 5: Claude / Anthropic Updates
+**ArXiv — New AI Papers**
 ```
-WebSearch: "Anthropic Claude update" OR "Claude Code new feature" (this week/month)
-WebSearch: "Claude skills marketplace new"
+WebFetch: https://arxiv.org/list/cs.AI/new
 ```
-Extract: new models, features, API changes, skill releases.
+Extract: paper titles and abstracts with real-world applications. Skip pure theory.
 
-### Source 6: General AI Ecosystem
+### Wave 2: WebSearch (good results, search-based)
+
+**Reddit Communities**
 ```
-WebSearch: "AI developer tools launch this week"
+WebSearch: reddit ClaudeAI new features this week
+WebSearch: reddit LocalLLaMA new models this week
+WebSearch: reddit artificial intelligence news today
+WebSearch: reddit SideProject AI launch
 ```
-Extract: anything significant that doesn't fit the above categories.
+Note: Do NOT use site: prefix for Reddit — broader queries return better results.
+
+**Twitter/X — AI Announcements**
+```
+WebSearch: site:x.com AI tool announcement this week
+WebSearch: site:x.com Claude OR Anthropic OR OpenAI new feature
+```
+Extract: tweet text from search results. Cannot expand threads but titles contain the key info.
+
+**Dev.to — AI Developer Articles**
+```
+WebSearch: site:dev.to AI agent tutorial OR AI tools
+```
+Extract: trending developer articles and tutorials.
+
+**AI Company Changelogs**
+```
+WebSearch: Anthropic Claude update OR "Claude Code new feature" this week
+WebSearch: OpenAI API update OR ChatGPT new feature this week
+WebSearch: Google DeepMind Gemini update this week
+```
+Extract: new models, features, API changes, pricing changes.
+
+**AI Newsletters (The Batch, TLDR AI, Ben's Bites)**
+```
+WebSearch: "TLDR AI" OR "Ben's Bites" OR "The Batch" newsletter this week
+```
+Extract: top stories these curated sources are covering (cross-reference with other sources).
+
+**Indie Hackers**
+```
+WebSearch: site:indiehackers.com AI project launch
+```
+Extract: indie builders shipping AI products.
+
+### Wave 3: Social/Video (limited but valuable signal)
+
+**YouTube & YouTube Shorts — AI Content**
+```
+WebSearch: AI tools tutorial new release this week youtube
+WebSearch: Claude Code tips new youtube
+```
+Note: site:youtube.com often fails. Search without site prefix and look for youtube.com results.
+Extract: video titles, channel names, and topics. These signal what the mainstream audience is learning.
+
+**TikTok — Trending AI Content**
+```
+WebSearch: site:tiktok.com AI tools coding
+WebSearch: tiktok viral AI tool this week
+```
+Extract: discover page topics, viral tool names. TikTok signals what's hitting mainstream awareness.
+
+**LinkedIn — AI Thought Leaders**
+```
+WebSearch: site:linkedin.com/pulse AI developer tools
+```
+Extract: public articles and takes from industry leaders.
+
+**Lobste.rs**
+```
+WebSearch: site:lobste.rs AI machine learning
+```
+Extract: technical community perspective (often contrarian/critical — valuable signal).
+
+### Source Failure Handling
+If any source fails, note it briefly in the briefing and continue. Social sources (Wave 3) are bonus signal — the briefing should be complete with Waves 1 and 2 alone. Never error out completely.
 
 **If any source fails** (timeout, blocked, etc.), note it in the briefing and continue with the rest. Never error out completely.
 
