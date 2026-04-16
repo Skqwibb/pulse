@@ -1,0 +1,14 @@
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+id_rsa
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# User config (personal — not shared)
+pulse-config.md
