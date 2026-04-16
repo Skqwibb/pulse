@@ -1,89 +1,58 @@
-# Pulse — AI Ecosystem Intelligence for Claude Code
+# Pulse — AI Ecosystem Intelligence
 
-Your personal AI intelligence agent. Run `/pulse` when you sit down to build and get a personalized briefing of what happened in AI today that actually matters for YOUR projects.
+Your personal AI intelligence agent. Scans 15+ sources across the entire AI landscape and delivers a personalized briefing of what actually matters for YOUR projects.
+
+Model-agnostic. Tracks every major provider (Anthropic, OpenAI, Google, Meta, Mistral, Cohere, xAI) and every coding agent (Claude Code, Cursor, Copilot, OpenClaw, Codex CLI, Windsurf, Aider, and more).
+
+## Three Skills, One System
+
+| Skill | Command | What it does |
+|-------|---------|-------------|
+| **pulse** | `/pulse` | Daily briefing — scans sources, ranks by relevance to your projects, presents tiered results |
+| **pulse-deep-dive** | `/pulse-deep-dive` | Explore any item from your briefing — full details, codebase analysis, implementation walkthrough |
+| **pulse-setup** | `/pulse-setup` | Interactive onboarding — creates your personalized config through guided questions |
 
 ## Install
 
-Drop this `pulse/` folder into `~/.claude/skills/` and you're done. Then run `/pulse` in any Claude Code session.
+Copy the skill folders into `~/.claude/skills/`:
 
-## Setup
-
-Create your config file at `~/.claude/pulse-config.md`:
-
-```markdown
-# Pulse Config
-
-## My interests
-- (what areas of tech/AI you care about)
-
-## My skill level
-- (honest assessment — helps Pulse explain things at the right level)
-
-## My active projects
-- (what you're building right now)
-
-## My available time
-- (weeknight builder? weekend warrior? full-time?)
+```bash
+git clone https://github.com/Skqwibb/pulse.git
+cp -r pulse/pulse ~/.claude/skills/
+cp -r pulse/pulse-deep-dive ~/.claude/skills/
+cp -r pulse/pulse-setup ~/.claude/skills/
 ```
 
-If you skip this step, Pulse will ask you to create one on first run.
-
-## What it does
-
-1. Reads your config + scans your current project (read-only)
-2. Fetches today's AI activity from GitHub Trending, Hacker News, Reddit, Product Hunt, and Claude/Anthropic updates
-3. Cross-references everything against YOUR interests and projects
-4. Delivers a briefing in 3 tiers:
-   - **Relevant to you right now** — directly impacts your work
-   - **Worth knowing** — important but not urgent
-   - **Filtered out** — trending but not your lane (so you skip the FOMO)
-5. Offers to dive deeper and walk you through implementation on anything you pick
+Then run `/pulse-setup` to create your config, and `/pulse` for your first briefing.
 
 ## Safety Guarantees
 
-Pulse is designed to be safe for anyone to run against any codebase:
+Built with a gates-based safety model (not rules — gates are blocking conditions that cannot be rationalized away):
 
-- **Read-only analysis** — never modifies files during scanning. Uses Glob, Grep, Read only.
-- **Code stays local** — runs entirely on your machine via Claude Code. No project code is sent to external services (only to Claude's API, which you already trust by using Claude Code).
-- **Secrets exclusion** — hardcoded exclusion of `.env`, credentials, tokens, keys, `.git/config`, and anything in `.gitignore`. These files are never read.
-- **Explicit consent for changes** — if you ask Pulse to implement a suggestion, it shows a diff preview first and waits for your approval.
-- **No persistent data** — nothing stored between sessions. Each run is fresh.
-- **Source transparency** — every suggestion includes its source link and why it's relevant.
+- **Secrets Gate** — files matching `.env`, credentials, tokens, keys are never read. Objectively verified before each file access.
+- **Read-Only Gate** — only read tools allowed during scanning. No Bash, no Edit, no Write.
+- **Modification Consent Gate** — three-part verification before any file change: explicit request, diff preview, explicit approval.
+- **Source Attribution Gate** — every suggestion must have a URL. No link = not presented.
 
-## Data Sources (v2 — 15 sources across 3 waves)
+## Data Sources (15+ across 3 waves)
 
-**Wave 1 — Direct Fetch (most reliable):**
-| Source | What |
-|--------|------|
-| GitHub Trending | Hot repos, star counts, daily gains |
-| Hacker News | Top AI/dev stories and discussions |
-| Hugging Face | Trending papers and models |
-| Product Hunt | Daily top AI/dev launches |
-| ArXiv | New AI papers with practical applications |
+**Wave 1 (Direct Fetch):** GitHub Trending, Hacker News, Hugging Face Papers/Models, Product Hunt, ArXiv, TLDR AI
 
-**Wave 2 — Web Search:**
-| Source | What |
-|--------|------|
-| Reddit | r/ClaudeAI, r/LocalLLaMA, r/artificial, r/SideProject |
-| Twitter/X | AI announcements and tool launches |
-| Dev.to | Developer tutorials and articles |
-| AI company changelogs | Anthropic, OpenAI, Google DeepMind updates |
-| AI newsletters | TLDR AI, Ben's Bites, The Batch |
-| Indie Hackers | Solo builders shipping AI products |
+**Wave 2 (Web Search):** Reddit (ClaudeAI, LocalLLaMA, artificial), Twitter/X, Dev.to, all AI provider changelogs, all coding agent updates, open source model releases, AI newsletters, Indie Hackers
 
-**Wave 3 — Social/Video (trending signal):**
-| Source | What |
-|--------|------|
-| YouTube/Shorts | AI tool tutorials going viral |
-| TikTok | AI tools hitting mainstream awareness |
-| LinkedIn | Industry leader takes and articles |
-| Lobste.rs | Technical community perspective |
+**Wave 3 (Social Signal):** YouTube/Shorts, TikTok (via article search), LinkedIn, Lobsters
 
-## Requirements
+All queries battle-tested against live WebSearch/WebFetch. See `pulse/references/sources.md` for exact queries.
 
-- Claude Code (CLI, desktop app, or web)
-- WebSearch and WebFetch tools available (standard in Claude Code)
-- A `~/.claude/pulse-config.md` file (or Pulse will help you create one)
+## Built Per Anthropic's Skill Guide
+
+Follows the official Anthropic skill building guidelines:
+- Progressive disclosure (frontmatter / SKILL.md / references/)
+- Proper YAML metadata format
+- Kebab-case naming
+- No README inside skill folders
+- Composable with other skills
+- Security via gates, not rules
 
 ## Author
 
@@ -91,4 +60,4 @@ Built by Slater with Claude Code.
 
 ## License
 
-MIT — use it, share it, improve it. See [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
