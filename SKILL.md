@@ -1,7 +1,7 @@
 ---
 name: pulse
-description: "AI ecosystem intelligence briefing. Scans GitHub trending, Hacker News, Reddit, Product Hunt, and Claude changelogs — then cross-references against your actual projects and interests to deliver a personalized 'here is what matters for YOU tonight' briefing. Use when: 'pulse', 'what did I miss', 'what is new in AI', 'catch me up', 'daily briefing', 'what should I know', 'evening briefing'. Safe for any codebase — read-only analysis, never modifies files without explicit approval, never reads secrets."
-version: 2.0.0
+description: "AI ecosystem intelligence briefing — model-agnostic, covers the ENTIRE AI landscape. Scans 15+ sources including GitHub, HN, Reddit, Hugging Face, ArXiv, Twitter/X, YouTube, TikTok, Product Hunt, and changelogs from every major AI provider (Anthropic, OpenAI, Google, Meta, Mistral, and more). Tracks new model releases, coding agents (Claude Code, Cursor, Copilot, OpenClaw, Codex CLI, Kilo Code), frameworks, and open source breakthroughs. Cross-references against your actual projects. Use when: 'pulse', 'what did I miss', 'what is new in AI', 'catch me up', 'daily briefing', 'what should I know', 'evening briefing'. Safe for any codebase — read-only, never modifies files without approval, never reads secrets."
+version: 2.1.0
 allowed-tools:
   - Read
   - Glob
@@ -173,13 +173,32 @@ WebSearch: site:dev.to AI agent tutorial OR AI tools
 ```
 Extract: trending developer articles and tutorials.
 
-**AI Company Changelogs**
+**AI Company Changelogs — ALL Major Providers**
 ```
 WebSearch: Anthropic Claude update OR "Claude Code new feature" this week
-WebSearch: OpenAI API update OR ChatGPT new feature this week
-WebSearch: Google DeepMind Gemini update this week
+WebSearch: OpenAI API update OR ChatGPT OR "GPT-5" OR "o3" new feature this week
+WebSearch: Google DeepMind Gemini OR "Gemma" update this week
+WebSearch: Meta Llama OR "Llama 4" new model release this week
+WebSearch: Mistral AI new model OR update this week
+WebSearch: Cohere OR "Command R" new model this week
+WebSearch: xAI Grok new model OR update this week
 ```
-Extract: new models, features, API changes, pricing changes.
+Extract: new models, features, API changes, pricing changes from EVERY provider. This is model-agnostic — cover the full landscape.
+
+**AI Coding Agents & Tools — ALL Platforms**
+```
+WebSearch: "Claude Code" OR "Cursor" OR "GitHub Copilot" OR "OpenClaw" new feature this week
+WebSearch: "Codex CLI" OR "Kilo Code" OR "Windsurf" OR "Amp" OR "Zed AI" update this week
+WebSearch: "Aider" OR "Continue.dev" OR "Cline" OR "Roo Code" new release this week
+```
+Extract: new features, version releases, and breakout tools across ALL coding agents. Not just Claude — the full competitive landscape.
+
+**Open Source Model Releases**
+```
+WebSearch: new open source AI model release this week Hugging Face
+WebSearch: "open weights" OR "open source LLM" new release this week
+```
+Extract: new open source models, fine-tunes, and breakthroughs. These often appear on Hugging Face first but get discussed everywhere.
 
 **AI Newsletters (The Batch, TLDR AI, Ben's Bites)**
 ```
@@ -274,6 +293,23 @@ Scanning the ecosystem... [how many sources checked, any failures]
 
 ### 2. [Title]
 ...
+
+---
+
+## Model & Agent Landscape
+
+New releases and updates across ALL providers this period:
+
+| Provider | What changed |
+|----------|-------------|
+| Anthropic | [update or "no changes"] |
+| OpenAI | [update or "no changes"] |
+| Google | [update or "no changes"] |
+| Meta | [update or "no changes"] |
+| Mistral | [update or "no changes"] |
+| Open Source | [notable new models on HuggingFace] |
+
+**Coding agents:** [any updates to Claude Code, Cursor, Copilot, OpenClaw, Codex CLI, Windsurf, Aider, or new entrants]
 
 ---
 
